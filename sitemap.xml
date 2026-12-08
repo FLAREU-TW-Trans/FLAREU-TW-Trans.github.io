@@ -3,7 +3,7 @@
 
   <url>
     <loc>https://flareu-tw-trans.github.io/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -284,12 +284,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url>
-    <loc>https://flareu-tw-trans.github.io/</loc>
-    <lastmod>2026-11-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
+
   <url>
     <loc>https://flareu-tw-trans.github.io/Radio/</loc>
     <lastmod>2026-05-22</lastmod>
@@ -305,6 +300,12 @@
   <url>
     <loc>https://flareu-tw-trans.github.io/Radio/mbc_chinchinbang/20260519/</loc>
     <lastmod>2026-05-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://flareu-tw-trans.github.io/Radio/mbc_chinchinbang/20261019/</loc>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -393,11 +394,12 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://flareu-tw-trans.github.io/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <loc>https://flareu-tw-trans.github.io/Radio/Cultwoshow/20261025/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  
   <url>
     <loc>https://flareu-tw-trans.github.io/Media/</loc>
     <lastmod>2026-05-14</lastmod>
@@ -476,12 +478,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url>
-    <loc>https://flareu-tw-trans.github.io/</loc>
-    <lastmod>2026-06-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
+
   <url>
     <loc>https://flareu-tw-trans.github.io/Stage/</loc>
     <lastmod>2026-05-15</lastmod>
