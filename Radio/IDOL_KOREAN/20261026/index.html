@@ -25,43 +25,34 @@ html, body {
     margin: 0;
 }
 
-/* 跳轉時間按鈕 */
-.title-container {
-    display: flex;
-    flex-direction: column; /* 改為縱向排列，讓標題在上下排 */
-    justify-content: center; /* 水平置中 */
-    align-items: center;   /* 垂直置中 */
-    gap: 0px;          
+/* 章節按鈕容器 */
+.chapter-row { display: flex; align-items: center; gap: 8px; margin: 12px 0 18px 0; overflow-x: auto; padding: 6px 4px; scrollbar-width: thin; justify-content: safe center; }
+.chapter-row::-webkit-scrollbar { height: 4px; }
+.chapter-row::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 4px; }
+
+/* 按鈕基本樣式 */
+.chapter-btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 20px; background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.12); color: var(--text-main, #fff);
+    font-size: 1.00rem; font-weight: 500; cursor: pointer; white-space: nowrap; transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); flex-shrink: 0;
 }
 
-.title-container h2 {
-    margin: 0;         
+/* 時間標籤 */
+.chapter-time {
+    background: rgba(255, 255, 255, 0.12); padding: 2px 6px; border-radius: 10px; font-size: 0.85rem; font-family: monospace;
+    opacity: 0.9; letter-spacing: 0.5px;
 }
 
-.time-jump-group {
-    display: flex;
-    flex-wrap: wrap;    /* 按鈕太長時也支援自動換行 */
-    gap: 10px;           
+/* 章節標題 */
+.chapter-title {
+    max-width: 75px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: max-width 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease; opacity: 0.85;
 }
-
-.time-btn {
-    background-color: #f5f5f5; 
-    color: #555;              
-    border: 1px solid #e0e0e0; 
-    padding: 6px 14px;
-    border-radius: 6px;       
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 500;
-    transition: all 0.25s ease-in-out; 
+.chapter-btn:hover {
+    background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.35); box-shadow: 0 4px 15px rgba(255, 255, 255, 0.15); transform: translateY(-1px);
 }
-
-.time-btn:hover {
-    background-color: #e2e2e2; 
-    color: #222;              
-    border-color: #d0d0d0;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05); 
-}
+.chapter-btn:hover .chapter-title { max-width: 250px; opacity: 1; }
+.chapter-btn:active { transform: translateY(0) scale(0.97); }
 
 </style>
 </head>
@@ -97,8 +88,29 @@ html, body {
     </div>
 </div>
 
-<div class="title-container">
-    <h2>20261026 偶像韓語 EP.933</h2>
+<h2>20261026 偶像韓語 EP.933</h2>
+
+<div class="chapter-row">
+    <button class="chapter-btn" onclick="seekToTime(0)">
+        <span class="chapter-time">00:00</span>
+        <span class="chapter-title">part1</span>
+    </button>
+    <button class="chapter-btn" onclick="seekToTime(180)">
+        <span class="chapter-time">3:00</span>
+        <span class="chapter-title">part2</span>
+    </button>
+    <button class="chapter-btn" onclick="seekToTime(1447)">
+        <span class="chapter-time">24:07</span>
+        <span class="chapter-title">part3</span>
+    </button>
+    <button class="chapter-btn" onclick="seekToTime(3118)">
+        <span class="chapter-time">51:58</span>
+        <span class="chapter-title">part4</span>
+    </button>
+    <button class="chapter-btn" onclick="seekToTime(3733)">
+        <span class="chapter-time">1:02:13</span>
+        <span class="chapter-title">part5</span>
+    </button>
 </div>
 
 <div id="video-wrapper">
