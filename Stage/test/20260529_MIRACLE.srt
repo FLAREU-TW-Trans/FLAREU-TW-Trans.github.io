@@ -11,11 +11,11 @@ One, two, three, four, five, six, seven, eight
 Seconds to heaven
 
 4
-00:00:41,500 --> 00:00:42,800
+00:00:41,500 --> 00:00:42,700
 Five, four, three, two, one
 
 5
-00:00:42,800 --> 00:00:45,300
+00:00:42,700 --> 00:00:45,300
 I need you, 24/7
 
 6
@@ -43,19 +43,19 @@ One, two, three, four, five, six, seven, eight
 Seconds to heaven
 
 12
-00:01:22,800 --> 00:01:24,000
+00:01:22,800 --> 00:01:23,900
 Five, four, three, two, one
 
 13
-00:01:24,000 --> 00:01:26,500
+00:01:23,900 --> 00:01:26,500
 I need you, 24/7
 
 14
-00:01:26,500 --> 00:01:29,800
+00:01:26,500 --> 00:01:29,700
 估咪拉嫩 逼cheer 內林（꿈이라는 빛을 내린） miracle
 
 15
-00:01:29,800 --> 00:01:32,300
+00:01:29,700 --> 00:01:32,300
 Oh, now I'm One, two, three, four, five, six, seven, eight
 
 16
