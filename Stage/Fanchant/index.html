@@ -239,10 +239,10 @@
     /* ==================== 
        7. 動態歌詞
        ==================== */
-    #way2u-lyrics, #hyper-lyrics, #bloom-lyrics, #hundrednights-lyrics{ -webkit-overflow-scrolling: touch; overflow-x: hidden !important; overscroll-behavior-x: none; width: 100%; box-sizing: border-box; }
-    #way2u-lyrics p, #hyper-lyrics p, #bloom-lyrics p, #hundrednights-lyrics p { white-space: normal; word-wrap: break-word; max-width: 100%; }
+    #way2u-lyrics, #hyper-lyrics, #bloom-lyrics, #hundrednights-lyrics, #MIRACLE-lyrics{ -webkit-overflow-scrolling: touch; overflow-x: hidden !important; overscroll-behavior-x: none; width: 100%; box-sizing: border-box; }
+    #way2u-lyrics p, #hyper-lyrics p, #bloom-lyrics p, #hundrednights-lyrics p, #MIRACLE-lyrics p { white-space: normal; word-wrap: break-word; max-width: 100%; }
     @media (max-width: 600px) {
-      #way2u-lyrics, #hyper-lyrics, #bloom-lyrics, #hundrednights-lyrics { max-height: 300px !important; }
+      #way2u-lyrics, #hyper-lyrics, #bloom-lyrics, #hundrednights-lyrics, #MIRACLE-lyrics { max-height: 300px !important; }
       .lyrics-container { padding: 18px 14px !important; margin-top: 14px !important; }
     }
 
@@ -256,7 +256,7 @@
     body[data-active-song="tab-video4"] #star-layer { display: block; }
 
     /* 讓歌詞框位於特效上方 */
-    #way2u-container, #hyper-container, #bloom-container, #hundrednights-container { position: relative; z-index: 120; }
+    #way2u-container, #hyper-container, #bloom-container, #hundrednights-container, #MIRACLE-container { position: relative; z-index: 120; }
 
     /* 影片與字幕層級 */
     .video-responsive-wrapper { position: relative; z-index: 105; }
@@ -326,6 +326,7 @@
           <option value="tab-video2" data-effect="none">Hyper</option>
           <option value="tab-video3" data-effect="sakura">Bloom</option>
           <option value="tab-video4" data-effect="stars">Hundred Nights</option>
+          <option value="tab-video5" data-effect="stars">MIRACLE</option>
         </select>
       </div>
     </header>
@@ -814,6 +815,112 @@
 </div>
 </div>
 
+    <!-- MIRACLE 分頁 -->
+    <div id="tab-video5" class="tab-content">
+      <div class="video-controls-bar" style="display: flex; flex-direction: column; gap: 16px; padding: 20px 10px 10px 10px;">
+
+        <!-- 🔝 上排：應援連結 -->
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <a href="https://www.threads.com/share/GruEvy68b" target="_blank" class="official-link-btn" style="background: #fbf7f2; color: #6b5344; padding: 4px 12px; border-radius: 20px; text-decoration: none; font-size: 14px; font-weight: bold; border: 1px solid #d8c6b6; box-shadow: 0 2px 5px rgba(107, 83, 68, 0.06); transition: all 0.2s;">⭐ 應援團隊連結</a>
+        </div>
+    
+        <!-- 🔙 下排：字幕調整與全螢幕 -->
+        <div style="display: flex; align-items: center; justify-content: flex-end; gap: 8px;">
+            <button onclick="changeSubtitleSize(-0.1, 'subtitle-video5')">A−</button>
+            <span style="color:white; line-height:1; font-size: 13px;">字幕</span>
+            <button onclick="changeSubtitleSize(0.1, 'subtitle-video5')">A＋</button>
+            <button onclick="triggerFullscreen('video-wrapper-5')">全螢幕</button>
+        </div>
+      </div>
+      <div id="video-wrapper-5" class="video-responsive-wrapper">
+          <div id="player-container-video5"></div>
+          <div id="subtitle-video5" class="subtitle-overlay"></div>
+          <button id="exit-fs-btn-5" class="exit-fs-btn-global" onclick="exitFullscreenMode('video-wrapper-5')">
+              <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+      </div>
+      
+      <!-- MIRACLE 應援歌詞 -->
+      <div class="lyrics-container lyrics-cool" id="MIRACLE-container" style="background: linear-gradient(135deg, #f7f4ee 0%, #efeae0 100%); color: #2b2926; padding: 25px; margin-top: 20px; border-radius: 12px; border: 1px solid #dfd7c8; font-family: sans-serif; line-height: 1.8; box-shadow: 0 4px 20px rgba(43, 41, 38, 0.06);">
+  
+  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; position: relative; margin-bottom: 15px; gap: 12px;">
+    <h3 style="text-align: center; margin: 0; color: #6b5344; font-size: 20px; letter-spacing: 1.5px; font-weight: 700;">🌟 MIRACLE 歌詞應援</h3>
+    <div style="display: flex; gap: 8px;">
+      <button onclick="adjustFontSize('MIRACLE-lyrics', -2)" style="padding: 6px 14px; border: 1px solid #d4c1b0; background: #f9f5ef; color: #5c473a; border-radius: 8px; cursor: pointer; font-size: 15px; font-weight: bold; box-shadow: 0 2px 5px rgba(107, 83, 68, 0.06); transition: all 0.2s;">A -</button>
+      <button onclick="adjustFontSize('MIRACLE-lyrics', 2)" style="padding: 6px 14px; border: 1px solid #d4c1b0; background: #f9f5ef; color: #5c473a; border-radius: 8px; cursor: pointer; font-size: 15px; font-weight: bold; box-shadow: 0 2px 5px rgba(107, 83, 68, 0.06); transition: all 0.2s;">A +</button>
+    </div>
+  </div>
+
+  <!-- 內層設定 id 為 MIRACLE-lyrics，設定平滑滾動與 max-height -->
+  <div id="MIRACLE-lyrics" style="text-align: center; font-size: 15px; transition: font-size 0.2s ease; max-height: 400px; overflow-y: auto; padding: 10px 12px; position: relative; background: #fcfbf8; border-radius: 10px; border: 1px solid #e7e1d6;">
+    <style>
+      #MIRACLE-lyrics p { padding: 6px 10px; margin: 4px 0; transition: all 0.3s ease; opacity: 0.75; color: #7d7468; }
+      #MIRACLE-lyrics p b { color: #b54d35 !important; font-weight: 700; letter-spacing: 0.3px; transition: color 0.3s; }
+      #MIRACLE-lyrics p.current-lyric { background: #e7dccb; border-radius: 8px; transform: scale(1.05); font-weight: bold; transition: all 0.3s ease; color: #4a433b; opacity: 1; }
+      #MIRACLE-lyrics p.current-lyric b { color: #b03a24 !important; background: transparent; padding: 0; }
+    </style>
+    
+    <p data-start="0.0" data-end="2.5">（準備）</p>
+  <p data-start="2.5" data-end="7.1">Ayy, hey</p>
+  <p data-start="7.1" data-end="8.3">Let's see</p>
+  <p data-start="8.3" data-end="13.4">Hey, yeah (Woo) Let's talk</p>
+  <p data-start="13.4" data-end="15.9">Some days</p>
+  <p data-start="15.9" data-end="18.4">너무나 벅찼었던 (neomuna beokchasseotteon) days</p>
+  <p data-start="18.4" data-end="20.6">(Huh) Ooh, yeah</p>
+  <p data-start="20.6" data-end="23.25">숨차게 달려도 (sumchage dallyeodo) (Uh)</p>
+  <p data-start="23.25" data-end="24.8">끝나지 않을 거라 (kkeutnaji aneul geora)</p>
+  <p data-start="24.8" data-end="28.0">그때 너라는 (geuttae neoraneun) light</p>
+  <p data-start="28.0" data-end="29.7">And through every high and low</p>
+  <p data-start="29.7" data-end="32.15">I know that I got you (Yeah)</p>
+  <p data-start="32.15" data-end="34.1">아프다가 열이 내려 (apeudaga yeori naeryeo)</p>
+  <p data-start="34.1" data-end="37.8">You're my miracle</p>
+  <p data-start="37.8" data-end="39.8"><b>One, two, three, four, five, six, seven, eight</b></p>
+  <p data-start="39.8" data-end="41.5"><b>Seconds to heaven</b></p>
+  <p data-start="41.5" data-end="42.7"><b>Five, four, three, two, one</b></p>
+  <p data-start="42.7" data-end="45.3"><b>I need you, 24/7</b></p>
+  <p data-start="45.3" data-end="48.5"><b>꿈이라는 빛을 내린<br>(估咪拉嫩 逼cheer 內林) miracle</b></p>
+  <p data-start="48.5" data-end="51.1"><b>Oh, now I'm One, two, three, four, five, six, seven, eight</b></p>
+  <p data-start="51.1" data-end="54.7"><b>Seconds to heaven</b></p>
+  <p data-start="54.7" data-end="56.4">This is for my dream</p>
+  <p data-start="56.4" data-end="58.5">네가 어떤 존잰지 말해 줄게<br>(nega eotteon jonjaenji malhae julge)</p>
+  <p data-start="58.5" data-end="59.9">Loving you with ease</p>
+  <p data-start="59.9" data-end="61.9">(네 웃음으로 [ne useumeuro])</p>
+  <p data-start="61.9" data-end="63.8">꺼져만 가던 내게 (kkeojyeoman gadeon naege)</p>
+  <p data-start="63.8" data-end="65.7">빛을 비췄고 (bicheul bichwotgo)</p>
+  <p data-start="65.7" data-end="69.15">밝게 불타오르게 해 (balkge bultaoreuge hae)</p>
+  <p data-start="69.15" data-end="71.0">And through every high and low</p>
+  <p data-start="71.0" data-end="73.3">I know that I got you</p>
+  <p data-start="73.3" data-end="75.35">아프다가 열이 내려 (apeudaga yeori naeryeo)</p>
+  <p data-start="75.35" data-end="79.0">You’re my miracle</p>
+  <p data-start="79.0" data-end="81.0"><b>One, two, three, four, five, six, seven, eight</b></p>
+  <p data-start="81.0" data-end="82.8"><b>Seconds to heaven</b></p>
+  <p data-start="82.8" data-end="83.9"><b>Five, four, three, two, one</b></p>
+  <p data-start="83.9" data-end="86.5"><b>I need you, 24/7</b></p>
+  <p data-start="86.5" data-end="89.8"><b>꿈이라는 빛을 내린<br>(估咪拉嫩 逼cheer 內林) miracle</b></p>
+  <p data-start="89.8" data-end="92.3"><b>Oh, now I'm One, two, three, four, five, six, seven, eight</b></p>
+  <p data-start="92.3" data-end="96.0"><b>Seconds to heaven</b></p>
+  <p data-start="96.0" data-end="99.7">You're my, you're my mira-miracle (Mira-miracle; Mm)</p>
+  <p data-start="99.7" data-end="103.5">(Yo, yo)This is for my dream</p>
+  <p data-start="103.5" data-end="107.2">나의 마지막 퍼즐이 너희야<br>(naui majimak peojeuri neohiya)</p>
+  <p data-start="107.2" data-end="109.0">Counting all the seconds like</p>
+  <p data-start="109.0" data-end="111.1">One, two, three, four, five, six, seven, eight</p>
+  <p data-start="111.1" data-end="112.75">Seconds to heaven (Ayy)</p>
+  <p data-start="112.75" data-end="114.0">Five, four, three, two, one</p>
+  <p data-start="114.0" data-end="116.6">I need you, 24/7 (I need you, oh)</p>
+  <p data-start="116.6" data-end="119.7">사랑의 떨림을 느낀<br>(sarangui tteollimeul neukkin) miracle</p>
+  <p data-start="119.7" data-end="122.4">Oh, now I'm One, two, three, four, five, six, seven, eight</p>
+  <p data-start="122.4" data-end="122.9">Seconds to heaven</p>
+  <p data-start="122.9" data-end="125.5">네 눈이 날 보면 녹아내려<br>(ne nuni nal bomyeon noganaeryeo)</p>
+  <p data-start="125.5" data-end="127.0">Never, ever (Oh)</p>
+  <p data-start="127.0" data-end="129.7">Tryna give you all of my love (Oh)</p>
+  <p data-start="129.7" data-end="131.5">24/7</p>
+  <p data-start="131.5" data-end="134.8">처음 만남부터 우린<br>(cheoeum mannambuteo urin) miracle (Oh)</p>
+  <p data-start="134.8" data-end="137.4">Oh, now I'm One, two, three, four, five, six, seven, eight</p>
+  <p data-start="137.4" data-end="140.4">Seconds to heaven</p>
+</div>
+</div>
+</div>
+
     <div class="unified-reaction-box">
       <div class="reaction-section">
           <p id="reaction-title">覺得這次的作品如何？點個表情吧！</p>
@@ -836,7 +943,8 @@
         'tab-video1': { id: 'DVNPHdMuk4k', srt: './20260602_WAY_2_U.srt', player: null, subEl: 'subtitle-video1', container: 'player-container-video1' },
         'tab-video2': { id: '19P4NehU2LU', srt: './20260602_Hyper.srt', player: null, subEl: 'subtitle-video2', container: 'player-container-video2', interval: null },
         'tab-video3': { id: 'geG9TTJOd3c', srt: './20261020_Bloom.srt', player: null, subEl: 'subtitle-video3', container: 'player-container-video3' },
-        'tab-video4': { id: 'bqPrtb_hbSA', srt: './20261020_Hundred_Nights.srt', player: null, subEl: 'subtitle-video4', container: 'player-container-video4', interval: null }
+        'tab-video4': { id: 'bqPrtb_hbSA', srt: './20261020_Hundred_Nights.srt', player: null, subEl: 'subtitle-video4', container: 'player-container-video4', interval: null },
+        'tab-video5': { id: 'uAD3qUXDes4', srt: './20260529_MIRACLE.srt', player: null, subEl: 'subtitle-video5', container: 'player-container-video5', interval: null }
     };
 
     function updateButtonUI(theme) {
@@ -858,7 +966,7 @@
         }
       });
 
-      ['way2u-lyrics', 'hyper-lyrics', 'bloom-lyrics', 'hundrednights-lyrics'].forEach(id => {
+      ['way2u-lyrics', 'hyper-lyrics', 'bloom-lyrics', 'hundrednights-lyrics', 'MIRACLE-lyrics'].forEach(id => {
         if (typeof stopLyricsAnimation === 'function') {
           stopLyricsAnimation(id);
         }
@@ -950,6 +1058,9 @@
             } else if (tabId === 'tab-video4') {
               syncLyricsWithVideo(event.target, 'hundrednights-lyrics');
               bindLyricsInteraction(event.target, 'hundrednights-lyrics');
+            } else if (tabId === 'tab-video5') {
+              syncLyricsWithVideo(event.target, 'MIRACLE-lyrics');
+              bindLyricsInteraction(event.target, 'MIRACLE-lyrics');
             }
           }
         }
